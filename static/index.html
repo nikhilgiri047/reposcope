@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RepoScope — offline repository analyzer</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs>
+      <circle cx="16" cy="16" r="14" fill="none" stroke="url(#g)" stroke-width="2"/>
+      <circle cx="16" cy="16" r="6" fill="url(#g)"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">RepoScope</span>
+      <span class="brand-sub">offline repo analyzer</span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="hotspots">Hotspots</button>
+    <button class="tab" data-tab="coupling">Coupling</button>
+    <button class="tab" data-tab="authors">Authors</button>
+    <button class="tab" data-tab="impact">Impact</button>
+    <button class="tab" data-tab="age">Code age</button>
+  </nav>
+  <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">◐</button>
+</header>
+
+<main class="main">
+  <section class="toolbar">
+    <button id="loadDemo" class="btn primary small">Load demo</button>
+    <button id="uploadBtn" class="btn small">Upload log</button>
+    <input type="file" id="fileInput" accept="text/*" hidden />
+    <span class="muted small">Paste `git log --numstat` output below, or load demo.</span>
+  </section>
+  <textarea id="logInput" class="textarea" spellcheck="false" placeholder="COMMIT|hash|author|email|date|subject&#10;10\t2\tpath/to/file.js"></textarea>
+  <button id="analyzeBtn" class="btn primary">Analyze</button>
+
+  <section class="panel active" id="panel-overview">
+    <div class="split">
+      <div class="card">
+        <div class="card-head"><h3>Summary</h3></div>
+        <div id="summary" class="summary"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Bus factor</h3></div>
+        <div id="busFactor" class="cf-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-hotspots">
+    <div class="card">
+      <div class="card-head"><h3>Top hotspots (by churn)</h3></div>
+      <div id="hotspotList" class="list"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-coupling">
+    <div class="card">
+      <div class="card-head"><h3>Temporal coupling (files changed together)</h3></div>
+      <div id="couplingList" class="list"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-authors">
+    <div class="card">
+      <div class="card-head"><h3>Contributors</h3></div>
+      <div id="authorList" class="list"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-impact">
+    <div class="card">
+      <div class="card-head"><h3>Contributor-removal impact</h3></div>
+      <div class="field-row">
+        <select id="authorSelect" class="select"></select>
+        <button id="runImpact" class="btn primary small">simulate removal</button>
+      </div>
+      <div id="impactResult" class="cf-result"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-age">
+    <div class="card">
+      <div class="card-head"><h3>Code age distribution</h3></div>
+      <div id="ageResult" class="list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>RepoScope · offline · zero network · collect with <code>git log --all --numstat --date=iso --pretty=format:'COMMIT|%H|%an|%ae|%ad|%s'</code></span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

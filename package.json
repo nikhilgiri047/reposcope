@@ -1,0 +1,16 @@
+{
+  "name": "reposcope",
+  "version": "1.0.0",
+  "description": "RepoScope — offline Git repository analyzer: churn hotspots, temporal coupling, bus factor, code age, and contributor-removal impact simulation. One Node process, zero network.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": { "reposcope": "src/cli.js" },
+  "scripts": {
+    "start": "node src/cli.js serve --port 8100",
+    "serve": "node src/cli.js serve",
+    "test": "node --test tests/*.test.js",
+    "lint": "node --check src/server.js && node --check src/cli.js && node --check src/repo/engine.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
