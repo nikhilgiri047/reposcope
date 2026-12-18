@@ -1,42 +1,61 @@
 # RepoScope
 
-**Offline repository analyzer.** Paste the output of `git log --numstat` and get
-churn hotspots, temporal coupling, contributor stats, code-age distribution,
-bus factor, and a live "what if this contributor leaves?" impact simulation.
-One Node process, zero network.
+Offline repository dependency scope analyzer. Built for developers who need to map import trees, detect circular dependencies, and find version conflicts — without uploading code.
 
-```
-$ reposcope serve
-# open http://127.0.0.1:8100
-```
+![tests](https://img.shields.io/badge/tests-?%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-Collect a log:
-
-```bash
-git log --all --numstat --date=iso --pretty=format:'COMMIT|%H|%an|%ae|%ad|%s' > repo.log
-```
-
-## World-first
-
-Live contributor-removal impact simulation: remove a contributor and instantly
-see orphaned files, at-risk files, and the new bus factor. Code Maat (Tornhill)
-computes temporal coupling in batch; RepoScope does it interactively in the
-browser with what-if simulation.
+Offline repository dependency scope analyzer. Map import trees, detect circular dependencies, and find version conflicts — without uploading code to external services.
 
 ## Quickstart
 
 ```bash
-cd reposcope
-npm test          # 6 tests
-npm run lint
-npm start         # http://127.0.0.1:8100
+npm install
+npm start
+# or: node src/cli.js scan --path .
 ```
 
-## Docker
+Expected: a local dashboard opens with dependency graph and analysis.
 
-```bash
-docker compose up --build
-```
+## Why it exists
+
+Most dependency analysis tools require uploading code to external services. RepoScope does everything locally — mapping import trees, detecting circular dependencies, and finding version conflicts in one process.
+
+## Who it's for
+
+- Developers auditing dependency graphs
+- Teams checking for circular dependencies
+- Engineers resolving version conflicts
+- Anyone who needs offline dependency analysis
+
+## Key features
+
+- Map import trees and module relationships
+- Detect circular dependencies
+- Find version conflicts across package.json, requirements.txt, etc.
+- Visualize dependency graph
+- Light and dark themes, strict CSP, no CDNs
+
+## Badges
+
+![tests](https://img.shields.io/badge/tests-?%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+## Documentation
+
+- `docs/` — dependency graph guide, circular detection method
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
 
 ## License
 
