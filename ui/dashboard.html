@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RepoScope - Dependency Tree Analyzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></string></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .network-link { cursor: pointer; }
+  </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+  <nav class="bg-slate-800 border-b border-slate-700 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent">RepoScope</h1>
+        <p class="text-slate-400 text-sm">Dependency Tree Analysis</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select class="text-sm bg-slate-700 hover:bg-slate-600 px-3 py-1 rounded">Layout</select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="p-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Network Graph -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-emerald-400 mb-4">Dependency Network</h3>
+          <div id="networkChart" class="h-64 bg-slate-700 rounded-lg overflow-hidden"></div>
+          <p class="text-xs text-slate-500 mt-2">Click nodes for details</p>
+        </div>
+
+        <!-- Centrality Metrics -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-emerald-400 mb-4">Centrality Metrics</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">PageRank</span><span class="text-emerald-400">0.15</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Betweenness</span><span class="text-emerald-400">0.08</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Closeness</span><span class="text-emerald-400">0.22</span></div>
+          </div>
+        </div>
+
+        <!-- Communities -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-emerald-400 mb-4">Communities (Louvain)</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-700 rounded p-2">Community A: 12 members</div>
+            <div class="bg-slate-700 rounded p-2">Community B: 8 members</div>
+            <div class="bg-slate-700 rounded p-2">Community C: 5 members</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+        <!-- Top Packages -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-emerald-400 mb-4">Top Packages</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">React</span><span class="text-emerald-400">#1</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Lodash</span><span class="text-emerald-400">#2</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Axios</span><span class="text-emerald-400">#3</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Moment</span><span class="text-emerald-400">#4</span></div>
+          </div>
+        </div>
+
+        <!-- Path Analysis -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-emerald-400 mb-4">Shortest Path</h3>
+          <div class="h-8 bg-slate-700 rounded-lg overflow-hidden">
+            <div class="h-full bg-emerald-500" style="width: 67%"></div>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">6 degrees of separation</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-slate-100 text-xs text-slate-500 py-4 px-6 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto">
+      <p>RepoScope v1.0.0 · Graph analysis · <a href="#" class="text-emerald-400 hover:underline">Import graph</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Network graph simulation
+    const nodes = [
+      { id: 'react', label: 'React', group: 1 },
+      { id: 'lodash', label: 'Lodash', group: 1 },
+      { id: 'axios', label: 'Axios', group: 1 },
+      { id: 'moment', label: 'Moment', group: 1 },
+      { id: 'redux', label: 'Redux', group: 1 }
+    ];
+    const links = [
+      { source: 'react', target: 'redux', value: 5 },
+      { source: 'lodash', target: 'axios', value: 3 },
+      { source: 'moment', target: 'redux', value: 2 }
+    ];
+    const width = 400, height = 300;
+    const svg = d3.select('#networkChart').append('svg').attr('width', width).attr('height', height);
+    const simulation = d3.forceSimulation(nodes).force('link', d3.forceLink(links).id(d => d.id)).force('charge', d3.forceManyBody()).force('center', [width / 2, height / 2]);
+    const link = svg.selectAll('line').data(links).enter().append('line').attr('stroke', '#4a5568').attr('stroke-width', d => Math.sqrt(d.value));
+    const node = svg.selectAll('circle').data(nodes).enter().append('circle').attr('r', 12).attr('fill', d => d.group === 1 ? '#68d391' : '#a0aec0').call(simulation).attr('cursor', 'pointer');
+    simulation.nodes(nodes).on('tick', () => link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y)).node.attr('cx', d => d.x).attr('cy', d => d.y);
+  </script>
+</body>
+</html>

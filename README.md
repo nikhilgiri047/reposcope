@@ -1,67 +1,97 @@
-# RepoScope
+<div align="center">
+  <img src="docs/banner.svg" alt="RepoScope banner" width="100%" />
+</div>
 
-Offline repository dependency scope analyzer. Built for developers who need to map import trees, detect circular dependencies, and find version conflicts — without uploading code.
+<p align="center">
+  <a href="https://github.com/nikhilgiri047/reposcope/actions/workflows/ci.yml"><img src="https://github.com/nikhilgiri047/reposcope/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <a href="https://github.com/nikhilgiri047/reposcope/releases"><img src="https://img.shields.io/github/v/release/nikhilgiri047/reposcope?color=7c3aed&label=release" alt="Latest release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e.svg" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/runtime-Node.js%2018%2B-339933?logo=node.js&logoColor=white" alt="Node.js 18+" />
+  <a href="https://github.com/nikhilgiri047/reposcope/stargazers"><img src="https://img.shields.io/github/stars/nikhilgiri047/reposcope?style=social" alt="GitHub stars" /></a>
+</p>
 
-![tests](https://img.shields.io/badge/tests-?%20passing-brightgreen)
-![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
-![network](https://img.shields.io/badge/network-offline-lightgrey)
-![license](https://img.shields.io/badge/license-MIT-green)
+<h3 align="center">Understand any git repository offline: churn hotspots, bus factor, coupling, and contributor risk.</h3>
 
-Offline repository dependency scope analyzer. Map import trees, detect circular dependencies, and find version conflicts — without uploading code to external services.
+<p align="center">Offline Git repository and dependency analyzer: churn hotspots, temporal coupling, bus factor, code age, and contributor-removal impact simulation.</p>
 
-## Quickstart
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> &middot;
+  <a href="#key-features"><strong>Features</strong></a> &middot;
+  <a href="#how-it-works"><strong>How it works</strong></a> &middot;
+  <a href="https://github.com/nikhilgiri047/reposcope/discussions"><strong>Discussions</strong></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/overview.png" alt="RepoScope dashboard" width="100%" />
+</p>
+
+## Why RepoScope?
+
+Most repository metrics are locked inside cloud platforms. RepoScope runs offline on any git log: it finds churn hotspots, temporal coupling between files, the bus factor, code age, and simulates what happens when a contributor leaves. It also maps import graphs with PageRank, betweenness, SCCs, and community detection.
+
+| | RepoScope | Typical alternative |
+| --- | :---: | :---: |
+| Repository history metrics offline | Yes | Cloud platform |
+| Contributor-removal impact simulation | Yes | No |
+| Graph analytics: PageRank, SCC, communities | Yes | Rarely |
+
+## Who it's for
+
+- Engineering leads reviewing code ownership risk
+- Developers finding hotspots before a refactor
+- Teams checking circular dependencies and version conflicts
+
+## Key features
+
+- Churn hotspots ranked by change frequency and size
+- Temporal coupling: files that always change together
+- Bus factor and contributor-removal impact simulation
+- File age and knowledge distribution
+- Import graph with PageRank, betweenness, SCCs, and Louvain communities
+- Circular dependency and version conflict detection
+- CLI and local dashboard; zero runtime dependencies
+
+## Quick start
+
+**Requirements:** Node.js 18+. Zero runtime dependencies.
 
 ```bash
 npm install
 npm start
-# or: node src/cli.js scan --path .
+node src/cli.js scan --path .
 ```
 
-Expected: a local dashboard opens with dependency graph and analysis.
+A local dashboard opens on port 8100 with hotspots, bus factor, and graph views.
 
-## Why it exists
+## Usage
 
-Most dependency analysis tools require uploading code to external services. RepoScope does everything locally — mapping import trees, detecting circular dependencies, and finding version conflicts in one process.
+```bash
+node src/cli.js serve --port 8100
+node src/cli.js scan --path . --format json
+```
 
-## Who it's for
+## How it works
 
-- Developers auditing dependency graphs
-- Teams checking for circular dependencies
-- Engineers resolving version conflicts
-- Anyone who needs offline dependency analysis
+The analysis is deterministic and explainable. Core building blocks:
 
-## Key features
+- Temporal coupling from commit co-change
+- Bus factor and knowledge concentration
+- PageRank, betweenness centrality, and Louvain communities
 
-- Map import trees and module relationships
-- Detect circular dependencies
-- Find version conflicts across package.json, requirements.txt, etc.
-- Visualize dependency graph
-- Light and dark themes, strict CSP, no CDNs
-
-## Badges
-
-![tests](https://img.shields.io/badge/tests-?%20passing-brightgreen)
-![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
-![network](https://img.shields.io/badge/network-offline-lightgrey)
-![license](https://img.shields.io/badge/license-MIT-green)
+Every result is computed locally. No cloud calls, no telemetry, no hidden heuristics.
 
 ## Documentation
 
-- `docs/` — dependency graph guide, circular detection method
+- [`docs/`](docs/) — architecture, API, and benchmarks (BENCHMARKS.md, DESIGN.md)
+- [PRIOR_ART.md](PRIOR_ART.md) — prior art and where this project adds value
+- [SECURITY.md](SECURITY.md) — how to report a vulnerability
+- [CONTRIBUTING.md](CONTRIBUTING.md) — development setup and pull request rules
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Security
-
-See [SECURITY.md](SECURITY.md).
-
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=nikhilgiri047/reposcope&type=Date)](https://star-history.com/#nikhilgiri047/reposcope&Date)
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, run the test suite, and keep changes focused.
 
 ## License
 
-MIT
+MIT &copy; [nikhilgiri047](https://github.com/nikhilgiri047/reposcope). See [LICENSE](LICENSE).
